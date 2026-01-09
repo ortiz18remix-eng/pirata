@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radio Contratos | Telecomunicaciones</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+  --primario:#0f172a;
+  --secundario:#2563eb;
+  --gris:#f1f5f9;
+  --oscuro:#020617;
+  --whatsapp:#25D366;
+  --instagram:#E1306C;
+  --facebook:#1877F2;
+  --telefono:#f59e0b;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont;
+}
+
+body{
+  background:
+    linear-gradient(rgba(2,6,23,.82), rgba(2,6,23,.82)),
+    url("img/CAJA GALA 2.jpg") center / cover no-repeat fixed;
+  color:#e5e7eb;
+  line-height:1.6;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at top, rgba(37,99,235,.15), transparent 60%);
+  pointer-events:none;
+  z-index:-1;
+}
+
+
+
+a{text-decoration:none;color:inherit;}
+
+/* HEADER */
+/* ================= HEADER ELEGANTE ================= */
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+
+  background:linear-gradient(
+    180deg,
+    rgba(2,6,23,.85),
+    rgba(2,6,23,.65)
+  );
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  padding:16px 28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.06),
+    0 12px 35px rgba(0,0,0,.45);
+
+  transition:.4s ease;
+}
+
+/* LOGO */
+.logo{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  overflow:hidden;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  box-shadow:0 6px 14px rgba(0,0,0,.35);
+  transition:.35s ease;
+}
+
+.logo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.logo:hover{
+  transform:scale(1.1);
+}
+
+/* MENÚ */
+.menu{
+  display:flex;
+  gap:34px;
+  align-items:center;
+}
+
+/* LINKS */
+.menu a{
+  position:relative;
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:.6px;
+  color:#e5e7eb;
+  padding:6px 2px;
+
+  transition:
+    color .35s ease,
+    letter-spacing .35s ease;
+}
+
+/* LÍNEA ELEGANTE */
+.menu a::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-6px;
+  transform:translateX(-50%);
+  width:0;
+  height:2px;
+  border-radius:6px;
+  background:linear-gradient(90deg,#2563eb,#60a5fa);
+  transition:.35s ease;
+}
+
+/* HOVER */
+.menu a:hover{
+  color:#60a5fa;
+  letter-spacing:1px;
+}
+
+.menu a:hover::after{
+  width:100%;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .menu{
+    position:absolute;
+    top:70px;
+    right:20px;
+    flex-direction:column;
+    background:rgba(2,6,23,.95);
+    backdrop-filter: blur(12px);
+    width:240px;
+    border-radius:20px;
+    padding:10px 0;
+    display:none;
+    box-shadow:0 25px 60px rgba(0,0,0,.6);
+  }
+
+  .menu a{
+    padding:16px 20px;
+    width:100%;
+    text-align:center;
+  }
+
+  .menu.activo{
+    display:flex;
+  }
+}
+
+
+/* HAMBURGUESA */
+.hamburguesa{
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+}
+
+
+/* HERO */
+.hero{
+  position:relative;
+  min-height:85vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  padding:20px;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.65)),
+    url("img/us2.png") center 25% / cover no-repeat;
+  z-index:-1;
+}
+
+
+.hero h1{
+  font-size:clamp(36px,5vw,60px);
+  font-weight:700;
+  line-height:1.2;
+}
+
+/* SECCIONES */
+section{
+  padding:80px 20px;
+  max-width:1200px;
+  margin:auto;
+  text-align:center;
+}
+h2{
+  position:relative;
+  font-size:36px;
+  font-weight:700;
+  color:var(--secundario);
+  margin-bottom:55px;
+  display:inline-block;
+  letter-spacing:.5px;
+
+  /* Animación inicial */
+  opacity:0;
+  transform:translateY(20px);
+  animation:titleEnter 1s ease forwards;
+
+  /* Hover */
+  transition:
+    transform .4s ease,
+    letter-spacing .4s ease,
+    text-shadow .4s ease;
+}
+
+/* Línea principal */
+h2::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-14px;
+  transform:translateX(-50%);
+  width:0;
+  height:3px;
+  background:linear-gradient(90deg, transparent, var(--secundario), transparent);
+  animation:lineGrow 1s ease forwards;
+  animation-delay:.4s;
+}
+
+/* Línea secundaria fina */
+h2::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-24px;
+  transform:translateX(-50%);
+  width:0;
+  height:1px;
+  background:#cbd5e1;
+  animation:lineGrowSmall 1s ease forwards;
+  animation-delay:.6s;
+}
+
+/* HOVER EFECTO */
+h2:hover{
+  transform:translateY(-6px) scale(1.03);
+  letter-spacing:2px;
+  text-shadow:0 10px 25px rgba(37,99,235,.35);
+}
+
+h2:hover::after{
+  width:140px;
+}
+
+h2:hover::before{
+  width:70px;
+}
+
+/* Animaciones */
+@keyframes titleEnter{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes lineGrow{
+  from{width:0;}
+  to{width:100px;}
+}
+
+@keyframes lineGrowSmall{
+  from{width:0;}
+  to{width:50px;}
+}
+
+
+
+section p{
+  font-size:17px;
+  color:#334155;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+/* CARDS */
+.card{
+  background:rgba(255,255,255,.94);
+  border-radius:26px;
+  box-shadow:0 25px 50px rgba(0,0,0,.35);
+  backdrop-filter: blur(6px);
+  border:1px solid rgba(255,255,255,.35);
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+.card:hover{
+  transform:translateY(-12px) scale(1.02);
+  box-shadow:0 35px 70px rgba(0,0,0,.45);
+}
+/* SERVICIOS – LIMPIO Y ELEGANTE */
+#servicios .card{
+  position:relative;
+  background:linear-gradient(180deg,#f8fafc,#e5e7eb);
+  border-radius:24px;
+  padding:40px 28px;
+  text-align:center;
+
+  box-shadow:0 18px 40px rgba(0,0,0,.12);
+  border:1px solid rgba(255,255,255,.6);
+
+  transition:transform .35s ease, box-shadow .35s ease;
+}
+
+/* HOVER SUAVE */
+#servicios .card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 26px 55px rgba(0,0,0,.18);
+}
+
+/* ICONO CONTENEDOR */
+#servicios .servicio-icon{
+  width:80px;
+  height:80px;
+  margin:0 auto 18px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:50%;
+  background:linear-gradient(135deg,#e0e7ff,#f8fafc);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    0 8px 20px rgba(0,0,0,.12);
+
+  transition:.35s ease;
+}
+
+/* ICONO */
+#servicios .servicio-icon i{
+  font-size:34px;
+  color:var(--secundario);
+  transition:.35s ease;
+}
+
+/* HOVER ICONO */
+#servicios .card:hover .servicio-icon{
+  transform:scale(1.08);
+}
+
+#servicios .card:hover .servicio-icon i{
+  color:#1e40af;
+}
+
+/* TÍTULO */
+#servicios h3{
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:.6px;
+  color:#1f2937;
+}
+
+
+/* IMAGEN */
+.card img{
+  width:100%;
+  height:220px;
+  object-fit:contain;
+  padding:20px;
+  background:white;
+  border-radius:26px 26px 0 0;
+}
+
+/* CONTENIDO */
+.contenido{
+  padding:28px;
+}
+
+/* TÍTULO */
+.card h3{
+  font-size:19px;
+  margin-bottom:12px;
+  font-weight:600;
+  color:#0f172a;
+}
+
+
+/* BOTONES */
+.btn{
+  display:inline-block;
+  margin-top:15px;
+  padding:12px 30px;
+  background:var(--secundario);
+  color:white;
+  border-radius:30px;
+  font-weight:600;
+  letter-spacing:.5px;
+  transition:.3s;
+}
+
+.btn:hover{
+  background:#1e40af;
+  transform:translateY(-2px);
+}
+
+/* NOSOTROS */
+/* NOSOTROS – BLANCO OSCURO */
+.nosotros{
+  position:relative;
+  background:linear-gradient(
+    180deg,
+    #f1f5f9,
+    #e5e7eb
+  );
+  border-radius:26px;
+  padding:48px 52px;
+
+  box-shadow:
+    0 35px 70px rgba(0,0,0,.18),
+    inset 0 1px 0 rgba(255,255,255,.7);
+
+  border:1px solid rgba(255,255,255,.5);
+  backdrop-filter: blur(4px);
+
+  animation:fadeUp .9s ease forwards;
+}
+
+/* TEXTO */
+.nosotros p{
+  font-size:18px;
+  line-height:1.8;
+  color:#1f2937;
+  text-align:center;
+}
+
+/* BRILLO SUAVE */
+.nosotros::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:26px;
+  background:linear-gradient(
+    120deg,
+    rgba(255,255,255,.45),
+    transparent 65%
+  );
+  opacity:.25;
+  pointer-events:none;
+}
+
+/* LÍNEA DECORATIVA */
+.nosotros::after{
+  content:"";
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:100px;
+  height:3px;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    #3b82f6,
+    transparent
+  );
+  border-radius:6px;
+  opacity:.5;
+}
+
+/* HOVER */
+.nosotros:hover{
+  transform:translateY(-5px);
+  box-shadow:
+    0 50px 100px rgba(0,0,0,.22);
+  transition:.4s ease;
+}
+
+/* ANIMACIÓN */
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(28px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+
+/* SERVICIOS */
+/* SERVICIOS */
+.servicio-icon{
+  font-size:50px;
+  color:var(--secundario);
+  margin-bottom:18px;
+
+  /* Efectos */
+  transition:
+    transform .4s ease,
+    filter .4s ease;
+}
+
+/* Animación al pasar el mouse sobre la card */
+.card:hover .servicio-icon{
+  transform:scale(1.25) rotate(-6deg);
+  filter:drop-shadow(0 12px 25px rgba(37,99,235,.55));
+}
+
+/* Refuerzo de sombra en la card */
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:
+    0 35px 70px rgba(0,0,0,.25),
+    0 10px 25px rgba(0,0,0,.15);
+}
+
+/* AUDIO */
+audio{
+  width:100%;
+  margin-top:15px;
+}
+/* CONTACTO – ELEGANTE Y MODERNO */
+.contacto{
+  background:
+    linear-gradient(rgba(15,23,42,.92), rgba(15,23,42,.92)),
+    url("img/gal.jpg") center / cover no-repeat;
+  color:white;
+}
+
+/* GRID */
+.contacto-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+}
+
+/* CARD */
+.contact-card{
+  position:relative;
+  background:rgba(2,6,23,.75);
+  border-radius:26px;
+  padding:42px 28px;
+
+  backdrop-filter: blur(6px);
+  border:1px solid rgba(255,255,255,.08);
+
+  box-shadow:
+    0 20px 40px rgba(0,0,0,.45);
+
+  transition:
+    transform .4s ease,
+    box-shadow .4s ease;
+}
+
+/* HOVER FUERTE */
+.contact-card:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:
+    0 35px 70px rgba(0,0,0,.65);
+}
+
+/* ICONO */
+.contact-icon{
+  font-size:48px;
+  margin-bottom:18px;
+  transition:
+    transform .4s ease,
+    filter .4s ease;
+}
+
+/* ICONO HOVER */
+.contact-card:hover .contact-icon{
+  transform:scale(1.25) rotate(-6deg);
+  filter:drop-shadow(0 10px 25px currentColor);
+}
+
+/* TEXTO */
+.contact-card p{
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:.5px;
+  color:#e5e7eb;
+}
+
+
+/* Colores por red */
+.contact-link:nth-child(1) .contact-icon{color:var(--whatsapp);}
+.contact-link:nth-child(2) .contact-icon{color:var(--instagram);}
+.contact-link:nth-child(3) .contact-icon{color:var(--facebook);}
+.contact-link:nth-child(4) .contact-icon{color:var(--telefono);}
+
+/* FOOTER */
+footer{
+  background:var(--oscuro);
+  color:#94a3b8;
+  text-align:center;
+  padding:25px;
+  font-size:14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .menu{
+    position:absolute;
+    top:70px;
+    right:15px;
+    background:var(--oscuro);
+    flex-direction:column;
+    width:240px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.5);
+    overflow:hidden;
+    display:none;
+  }
+
+  .menu a{
+    padding:16px 20px;
+    border-bottom:1px solid #1e293b;
+  }
+
+  .menu a:hover{
+    background:#020617;
+  }
+
+  .menu.activo{
+    display:flex;
+    animation:menuFade .3s ease;
+  }
+
+  .hamburguesa{
+    display:block;
+  }
+}
+
+@keyframes menuFade{
+  from{opacity:0;transform:translateY(-10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Animación elegante para títulos */
+section h2{
+  opacity:0;
+  animation:fadeUp .8s ease forwards;
+  animation-delay:.2s;
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(15px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+/* ===== TITULOS GENERALES h2 ===== */
+h2{
+  position:relative;
+  font-size:36px;
+  font-weight:700;
+  color:#3b82f6;
+  letter-spacing:.6px;
+  transition:
+    color .4s ease,
+    letter-spacing .4s ease,
+    text-shadow .4s ease;
+}
+
+h2::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-14px;
+  transform:translateX(-50%);
+  width:0;
+  height:3px;
+  background:linear-gradient(90deg,#2563eb,#60a5fa);
+  border-radius:6px;
+  transition:.4s ease;
+}
+
+h2:hover{
+  color:#60a5fa;
+  letter-spacing:2px;
+  text-shadow:0 10px 25px rgba(59,130,246,.45);
+}
+
+h2:hover::after{
+  width:120px;
+}
+
+/* ===== TITULOS DE CARDS h3 ===== */
+h3{
+  position:relative;
+  font-weight:600;
+  transition:
+    color .35s ease,
+    letter-spacing .35s ease;
+}
+
+h3::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-6px;
+  transform:translateX(-50%);
+  width:0;
+  height:2px;
+  background:linear-gradient(90deg,#2563eb,#60a5fa);
+  border-radius:4px;
+  transition:.35s ease;
+}
+
+.card:hover h3{
+  color:#2563eb;
+  letter-spacing:1px;
+}
+
+.card:hover h3::after{
+  width:55px;
+}
+
+
+
+</style>
+
+<script>
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("activo");
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+  const menu = document.getElementById("menu");
+  const links = document.querySelectorAll(".menu a");
+
+  links.forEach(link => {
+    link.addEventListener("click", function(){
+      menu.classList.remove("activo");
+    });
+  });
+});
+</script>
+</head>
+
+<body>
+
+
+<header>
+  <a href="#inicio" class="logo">
+    <img src="img/file.JPG" alt="Radio Contratos">
+  </a>
+
+  <div class="hamburguesa" onclick="toggleMenu()">
+    <i class="fa-solid fa-bars"></i>
+  </div>
+
+  <nav class="menu" id="menu">
+    <a href="#inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#medios">Medios</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+
+<div class="hero" id="inicio">
+  <h1>Radio Contratos</h1>
+</div>
+
+<section id="nosotros">
+  <h2>Nosotros</h2>
+  <div class="nosotros">
+    <p>
+      Somos una empresa dedicada a radio, televisión y telecomunicaciones,
+      ofreciendo soluciones modernas de streaming y producción audiovisual.
+    </p>
+  </div>
+</section>
+
+<section id="medios">
+  <h2>Nuestros Medios</h2>
+  <div class="grid">
+
+    <div class="card">
+      <img src="img/Logo Warra_022853.png">
+      <div class="contenido">
+        <h3>Warralino TV</h3>
+        <a class="btn" href="https://play.agenciastreaming.com:8081/warralinotv/embed.html">Ver TV</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/radio-pirata.png">
+      <div class="contenido">
+        <h3>Radio Pirata</h3>
+        <audio controls>
+          <source src="https://sechin.grupocentroserver.com/listen/radio_pirata/radio.mp3">
+        </audio>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/RADIO PASION B(1).png">
+      <div class="contenido">
+        <h3>Radio Pasión</h3>
+        <audio controls>
+          <source src="https://sechin.grupocentroserver.com/listen/radio_pasion/radio.mp3">
+        </audio>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="servicios">
+  <h2>Servicios</h2>
+  <div class="grid">
+    <div class="card"><div class="contenido"><div class="servicio-icon"><i class="fa-solid fa-bullhorn"></i></div><h3>Publicidad</h3></div></div>
+    <div class="card"><div class="contenido"><div class="servicio-icon"><i class="fa-solid fa-satellite-dish"></i></div><h3>Streaming</h3></div></div>
+    <div class="card"><div class="contenido"><div class="servicio-icon"><i class="fa-solid fa-video"></i></div><h3>Producción</h3></div></div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <h2>Contacto</h2>
+  <div class="contacto-grid">
+
+    <a href="https://wa.me/TUNUMERO" target="_blank" class="contact-link">
+      <div class="contact-card">
+        <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <p>WhatsApp</p>
+      </div>
+    </a>
+
+    <a href="https://instagram.com/TUUSUARIO" target="_blank" class="contact-link">
+      <div class="contact-card">
+        <div class="contact-icon"><i class="fa-brands fa-instagram"></i></div>
+        <p>Instagram</p>
+      </div>
+    </a>
+
+    <a href="https://facebook.com/TUPERFIL" target="_blank" class="contact-link">
+      <div class="contact-card">
+        <div class="contact-icon"><i class="fa-brands fa-facebook-f"></i></div>
+        <p>Facebook</p>
+      </div>
+    </a>
+
+    <a href="tel:+549XXXXXXXXXX" class="contact-link">
+      <div class="contact-card">
+        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+        <p>Llamar</p>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<footer>
+© 2026 Radio Contratos · Todos los derechos reservados
+</footer>
+
+</body>
+</html>
